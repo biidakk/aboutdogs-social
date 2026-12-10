@@ -1,0 +1,64 @@
+# When a weekly batch pull request is opened or edited: check it, draw the images, commit them to the
+# pull request and comment with previews. (Commits made here don't re-trigger workflows.)
+name: 'Social: check and render batch'
+on:
+  pull_request:
+    paths: ['posts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: render-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fonts and browser
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-crosextra-caladea fonts-dejavu-core >/dev/null
+          npx playwright install --with-deps chromium-headless-shell >/dev/null
+      - name: Find changed batches
+        id: files
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          if [ -n "$base" ]; then files=$(git diff --name-only "$base" HEAD -- 'posts/*.json' | tr '\n' ' '); else files=$(ls posts/*.json | tr '\n' ' '); fi
+          echo "files=$files" >> "$GITHUB_OUTPUT"; echo "Batches: $files"
+      - name: Check
+        run: node scripts/validate.mjs ${{ steps.files.outputs.files }}
+      - name: Render
+        run: node scripts/render.mjs ${{ steps.files.outputs.files }}
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/p
+          if [ -n "$(git status --porcelain docs/p)" ]; then git commit -m "Render images"; git push; fi
+      - name: Comment previews
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.head_ref }}
+          FILES: ${{ steps.files.outputs.files }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          node -e '
+            const fs=require("fs"); let md="## Previews\nTap a picture to see it full size. Captions are in the Files changed tab.\n";
+            for (const f of process.env.FILES.trim().split(/\s+/).filter(Boolean)) for (const p of JSON.parse(fs.readFileSync(f,"utf8")).posts) {
+              md += `\n### ${p.date} · ${p.series} (${p.status})\n`;
+              md += p.slides.map((_,i)=>`<img src="https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${process.argv[1]}/docs/p/${p.date}-${i+1}.jpg" width="160">`).join(" ");
+              md += "\n\n> " + p.caption.replace(/\n/g,"\n> ") + "\n";
+            }
+            fs.writeFileSync("preview.md", md);' "$sha"
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file preview.md

@@ -1,0 +1,36 @@
+# The 24-hour veto, switched OFF until the repository variable AUTO_MERGE is set to "true".
+# While off, Andre approves a week by merging its pull request himself.
+# When on: a batch PR (label "social-batch") is merged once it is 24 hours old, unless it was closed,
+# is a draft, or has the label "hold". It never merges a PR that touches files outside posts/ and docs/p/.
+name: 'Social: auto-approve batches after 24 hours'
+on:
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    if: vars.AUTO_MERGE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          cutoff=$(date -u -d '24 hours ago' +%s)
+          gh pr list -R "$REPO" --state open --label social-batch --json number,createdAt,isDraft,labels \
+            --jq '.[] | select(.isDraft | not) | select([.labels[].name] | index("hold") | not) | "\(.number) \(.createdAt)"' |
+          while read -r num created; do
+            if [ "$(date -u -d "$created" +%s)" -gt "$cutoff" ]; then echo "#$num: not 24 hours old yet"; continue; fi
+            checks=$(gh pr checks "$num" -R "$REPO" --json state --jq '[.[] | select(.state != "SUCCESS" and .state != "SKIPPED")] | length' || echo 1)
+            if [ "$checks" != "0" ]; then echo "#$num: checks not green, leaving it"; continue; fi
+            other=$(gh pr view "$num" -R "$REPO" --json files --jq '.files[].path' | grep -v -E '^(posts/|docs/p/)' || true)
+            if [ -n "$other" ]; then
+              gh pr comment "$num" -R "$REPO" --body "Not auto-approved: this batch changes files outside posts/ and docs/p/ ($other). Please review and merge by hand." || true
+              gh pr edit "$num" -R "$REPO" --add-label hold; continue
+            fi
+            gh pr merge "$num" -R "$REPO" --squash --delete-branch
+          done

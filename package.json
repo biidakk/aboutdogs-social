@@ -1,0 +1,14 @@
+{
+  "name": "aboutdogs-social",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "check": "node scripts/validate.mjs",
+    "post": "node scripts/post.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "sharp": "^0.33.5"
+  }
+}
