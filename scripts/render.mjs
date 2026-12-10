@@ -4,7 +4,10 @@
 // Slide types (see WRITER.md): cover, list, tips, app, quote, end.
 // App slides take a real screenshot of app.aboutdogs.co.uk (Playwright, phone size) and put it in a phone frame.
 import sharp from 'sharp';
-import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -33,8 +36,9 @@ function fit(text, sizes, width, maxLines, ratio = 0.56) {
 }
 const lines = (arr, x, y, size, lh, attrs) => arr.map((l, i) => `<text x="${x}" y="${y + i * lh}" ${attrs} font-size="${size}">${esc(l)}</text>`).join('');
 
-function frame(inner, { n, total, series, footer = true }) {
-  const dots = total > 1 ? Array.from({ length: total }, (_, i) => `<circle cx="${W / 2 - (total - 1) * 11 + i * 22}" cy="1290" r="6" fill="${i === n ? C.gold : C.line}"/>`).join('') : '';
+function frame(inner, { n, total, series, footer = true, reel = false }) {
+  if (reel) footer = false;
+  const dots = total > 1 && !reel ? Array.from({ length: total }, (_, i) => `<circle cx="${W / 2 - (total - 1) * 11 + i * 22}" cy="1290" r="6" fill="${i === n ? C.gold : C.line}"/>`).join('') : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">
   <defs><radialGradient id="g" cx="15%" cy="0%" r="110%"><stop offset="0" stop-color="${C.bg1}"/><stop offset="1" stop-color="${C.bg2}"/></radialGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
@@ -59,7 +63,7 @@ const slideSvg = {
     let out = eyebrow(s.eyebrow) + lines(t.lines, 90, y, t.size, lh, `font-family="${SERIF}" font-weight="700" fill="${C.ink}"`);
     y += t.lines.length * lh + 40;
     if (s.body) out += lines(wrap(s.body, 42, 900).slice(0, 7), 90, y + 10, 42, 58, `font-family="${SANS}" fill="${C.muted}"`);
-    if (s.swipe !== false && s._total > 1) out += `<text x="${W - 90}" y="1090" text-anchor="end" font-family="${SANS}" font-weight="700" font-size="34" fill="${C.gold}">Swipe →</text>`;
+    if (s.swipe !== false && s._total > 1 && !s._reel) out += `<text x="${W - 90}" y="1090" text-anchor="end" font-family="${SANS}" font-weight="700" font-size="34" fill="${C.gold}">Swipe →</text>`;
     return out;
   },
   list(s) {
@@ -144,11 +148,46 @@ async function appSlide(s, meta) {
   return sharp(bg).composite([{ input: screen, left: px + 12, top: top + 12 }]);
 }
 
+
+// Reel: each slide becomes a 9:16 scene (1080x1920) with a slow zoom, joined with crossfades.
+// Output docs/v/<date>.mp4 (H.264, 30 fps, silent AAC track) for Instagram Reels and Facebook video.
+const SCENE = 3.6, FADE = 0.5, FPS = 30;
+async function reelFrame(slideJpg, i, total) {
+  const bg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920">
+  <defs><radialGradient id="g" cx="15%" cy="0%" r="120%"><stop offset="0" stop-color="${C.bg1}"/><stop offset="1" stop-color="${C.bg2}"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="url(#g)"/>
+  <image href="${logo}" xlink:href="${logo}" x="440" y="70" width="200" height="200"/>
+  <text x="540" y="1760" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="44" fill="${C.gold}">app.aboutdogs.co.uk</text>
+  <text x="540" y="1820" text-anchor="middle" font-family="${SANS}" font-size="32" fill="${C.muted}">Free · iPhone · Android · web</text>
+</svg>`;
+  return sharp(Buffer.from(bg)).composite([{ input: slideJpg, left: 0, top: 300 }]).jpeg({ quality: 92 }).toBuffer();
+}
+async function makeReel(date, slideBufs) {
+  const dir = join(tmpdir(), 'adreel-' + date);
+  rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+  const n = slideBufs.length;
+  for (const [i, b] of slideBufs.entries()) writeFileSync(join(dir, `${i}.jpg`), await reelFrame(b, i, n));
+  const frames = Math.round(SCENE * FPS);
+  const args = ['-y'];
+  for (let i = 0; i < n; i++) args.push('-loop', '1', '-t', String(SCENE), '-i', join(dir, `${i}.jpg`));
+  args.push('-f', 'lavfi', '-t', String(n * SCENE - (n - 1) * FADE), '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
+  const parts = [];
+  for (let i = 0; i < n; i++) parts.push(`[${i}:v]scale=1188:2112,zoompan=z='min(zoom+0.0007,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${FPS},trim=duration=${SCENE},setpts=PTS-STARTPTS,format=yuv420p[s${i}]`);
+  let last = 's0';
+  for (let i = 1; i < n; i++) { const off = (i * (SCENE - FADE)).toFixed(2); parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${FADE}:offset=${off}[x${i}]`); last = `x${i}`; }
+  args.push('-filter_complex', parts.join(';'), '-map', `[${last}]`, '-map', `${n}:a`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart');
+  mkdirSync(root + 'docs/v', { recursive: true });
+  args.push(root + `docs/v/${date}.mp4`);
+  execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'pipe'] });
+  rmSync(dir, { recursive: true, force: true });
+  return `docs/v/${date}.mp4`;
+}
+
 async function renderSlide(s, meta) {
   if (s.type === 'app') return appSlide(s, meta);
   const fn = slideSvg[s.type];
   if (!fn) throw new Error(`Unknown slide type "${s.type}"`);
-  return sharp(Buffer.from(frame(fn({ ...s, _total: meta.total }), { ...meta, footer: s.type !== 'end' })));
+  return sharp(Buffer.from(frame(fn({ ...s, _total: meta.total, _reel: meta.reel }), { ...meta, footer: s.type !== 'end' })));
 }
 
 export async function renderBatch(file, { preview = false } = {}) {
@@ -158,15 +197,17 @@ export async function renderBatch(file, { preview = false } = {}) {
   const written = [];
   for (const p of batch.posts) {
     for (const f of readdirSync(root + 'docs/p')) if (f.startsWith(p.date + '-')) unlinkSync(root + 'docs/p/' + f);
-    const thumbs = [];
+    if (existsSync(root + `docs/v/${p.date}.mp4`)) unlinkSync(root + `docs/v/${p.date}.mp4`);
+    const thumbs = [], bufs = [];
     for (const [i, s] of p.slides.entries()) {
-      const img = await renderSlide(s, { n: i, total: p.slides.length, series: p.series });
+      const img = await renderSlide(s, { n: i, total: p.slides.length, series: p.series, reel: p.format === 'reel' });
       const out = `docs/p/${p.date}-${i + 1}.jpg`;
       const buf = await img.flatten({ background: C.bg2 }).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
       await sharp(buf).toFile(root + out);
-      written.push(out);
+      written.push(out); bufs.push(buf);
       if (preview) thumbs.push(await sharp(buf).resize(360, 450).toBuffer());
     }
+    if (p.format === 'reel') { written.push(await makeReel(p.date, bufs)); console.log(`  reel: docs/v/${p.date}.mp4`); }
     if (preview) {
       await sharp({ create: { width: 370 * thumbs.length + 10, height: 470, channels: 3, background: '#ffffff' } })
         .composite(thumbs.map((t, i) => ({ input: t, left: 10 + i * 370, top: 10 }))).png().toFile(root + `previews/${p.date}.png`);

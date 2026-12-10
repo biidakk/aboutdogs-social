@@ -30,6 +30,8 @@ for (const file of files) {
     if (dates.has(p.date)) errors.push(`${at}: two posts on one day`); dates.add(p.date);
     if (!STATUS.includes(p.status)) errors.push(`${at}: status must be one of ${STATUS.join(', ')}`);
     if (!p.series) errors.push(`${at}: missing series`);
+    if (p.format && p.format !== 'reel') errors.push(`${at}: format must be "reel" or left out`);
+    if (p.format === 'reel' && (p.slides?.length < 3 || p.slides?.length > 7)) errors.push(`${at}: a reel needs 3 to 7 slides (about 3.1 seconds each)`);
     if (!p.caption || p.caption.length > 2200) errors.push(`${at}: caption missing or over 2,200 characters`);
     const tags = (p.caption.match(/#[\p{L}\p{N}_]+/gu) || []);
     if (tags.length > 5) errors.push(`${at}: ${tags.length} hashtags (Instagram allows 5)`);

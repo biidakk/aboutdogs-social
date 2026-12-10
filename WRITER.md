@@ -22,14 +22,21 @@ A person (Andre) reviews it. Nothing you write is posted until the pull request 
 | Day | series | Format | Content |
 |---|---|---|---|
 | Mon | Walk of the week | 5 to 7 slides | Walks, secure dog fields or swimming spots in one area. cover, list (3 to 5 places), 1 or 2 app slides, end |
-| Tue | App tip | 4 to 5 slides | One feature: postcode search, the category filter, Saved (works without signal), "Use my location", the place link to the guide. Use app slides with a `url` |
+| Tue | App tip (**Reel**) | 4 to 5 slides, `"format": "reel"` | One feature: postcode search, the category filter, Saved (works without signal), "Use my location", the place link to the guide. Use app slides with a `url` or `place` |
 | Wed | Area of the week | 6 to 9 slides | One of the 77 areas: cover, then list slides by category (vets, groomers, walks, pubs, beaches…), an app slide, end |
 | Thu | Figo's checklist | 4 to 6 slides | Practical checklist from a guide, e.g. questions before booking a sitter, packing for a day out, checking beach rules. No health or medical advice; for anything health-related say "ask your vet" |
 | Fri | Spot of the day | 2 or 3 slides | One dog-friendly pub, beach or day out for the weekend: cover + app slide (+ end) |
 | Sat | Ask the pack | 1 slide | A `quote` slide with a genuine question asking for recommendations ("What's the best winter beach walk in Norfolk?") |
-| Sun | Beach watch / seasonal | 3 to 5 slides | Seasonal rules from the beach guides (dogs are often banned 1 May to 30 September and allowed 1 October to 30 April, but dates vary by council: always say "check the signs"). Or a seasonal tip from a guide |
+| Sun | Beach watch / seasonal (**Reel**) | 4 to 5 slides, `"format": "reel"` | Seasonal rules from the beach guides (dogs are often banned 1 May to 30 September and allowed 1 October to 30 April, but dates vary by council: always say "check the signs"). Or a seasonal tip from a guide |
 
 Rotate areas across England, Wales, Scotland and Northern Ireland. Bigger towns come first, but over a year every area should appear.
+
+## Reels (Tuesday and Sunday)
+
+Add `"format": "reel"` to the post. The same slides are then turned into a short vertical video, about 3 seconds per slide with a slow zoom and fades. It's posted as an Instagram Reel and a Facebook video. A reel needs 3 to 7 slides; aim for 4 or 5, which makes 12 to 16 seconds.
+- Keep slide text short: people see each slide for only 3 seconds. Use titles under about 45 characters and at most 3 short list items or tips per slide.
+- Start with a hook in slide 1's title. End with an `end` slide.
+- The video has no music, so the caption must still make sense on its own.
 
 ## Batch file schema
 
@@ -41,6 +48,7 @@ Rotate areas across England, Wales, Scotland and Northern Ireland. Bigger towns 
       "date": "2026-12-14",
       "series": "Walk of the week",
       "status": "approved",
+      "format": "reel (only for Tuesday and Sunday; leave out otherwise)",
       "caption": "Instagram caption (also used on Facebook)",
       "facebookCaption": "optional shorter Facebook version",
       "alt": "One sentence describing the images, for accessibility",

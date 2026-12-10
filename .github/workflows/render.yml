@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - name: Fonts and browser
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-crosextra-caladea fonts-dejavu-core >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-crosextra-caladea fonts-dejavu-core ffmpeg >/dev/null
           npx playwright install --with-deps chromium-headless-shell >/dev/null
       - name: Find changed batches
         id: files
@@ -43,8 +43,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/p
-          if [ -n "$(git status --porcelain docs/p)" ]; then git commit -m "Render images"; git push; fi
+          git add docs/p docs/v 2>/dev/null || git add docs/p
+          if [ -n "$(git status --porcelain docs)" ]; then git commit -m "Render images"; git push; fi
       - name: Comment previews
         if: github.event_name == 'pull_request'
         env:
@@ -58,6 +58,7 @@ jobs:
             for (const f of process.env.FILES.trim().split(/\s+/).filter(Boolean)) for (const p of JSON.parse(fs.readFileSync(f,"utf8")).posts) {
               md += `\n### ${p.date} · ${p.series} (${p.status})\n`;
               md += p.slides.map((_,i)=>`<img src="https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${process.argv[1]}/docs/p/${p.date}-${i+1}.jpg" width="160">`).join(" ");
+              if (p.format === "reel") md += `\n\n🎬 Reel video: https://github.com/${process.env.GITHUB_REPOSITORY}/blob/${process.argv[1]}/docs/v/${p.date}.mp4 (open, then "View raw" to play)`;
               md += "\n\n> " + p.caption.replace(/\n/g,"\n> ") + "\n";
             }
             fs.writeFileSync("preview.md", md);' "$sha"

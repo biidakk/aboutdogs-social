@@ -1,7 +1,7 @@
 # The 24-hour veto, switched OFF until the repository variable AUTO_MERGE is set to "true".
 # While off, Andre approves a week by merging its pull request himself.
 # When on: a batch PR (label "social-batch") is merged once it is 24 hours old, unless it was closed,
-# is a draft, or has the label "hold". It never merges a PR that touches files outside posts/ and docs/p/.
+# is a draft, or has the label "hold". It never merges a PR that touches files outside posts/, docs/p/ and docs/v/.
 name: 'Social: auto-approve batches after 24 hours'
 on:
   schedule:
@@ -27,9 +27,9 @@ jobs:
             if [ "$(date -u -d "$created" +%s)" -gt "$cutoff" ]; then echo "#$num: not 24 hours old yet"; continue; fi
             checks=$(gh pr checks "$num" -R "$REPO" --json state --jq '[.[] | select(.state != "SUCCESS" and .state != "SKIPPED")] | length' || echo 1)
             if [ "$checks" != "0" ]; then echo "#$num: checks not green, leaving it"; continue; fi
-            other=$(gh pr view "$num" -R "$REPO" --json files --jq '.files[].path' | grep -v -E '^(posts/|docs/p/)' || true)
+            other=$(gh pr view "$num" -R "$REPO" --json files --jq '.files[].path' | grep -v -E '^(posts/|docs/p/|docs/v/)' || true)
             if [ -n "$other" ]; then
-              gh pr comment "$num" -R "$REPO" --body "Not auto-approved: this batch changes files outside posts/ and docs/p/ ($other). Please review and merge by hand." || true
+              gh pr comment "$num" -R "$REPO" --body "Not auto-approved: this batch changes files outside posts/, docs/p/ and docs/v/ ($other). Please review and merge by hand." || true
               gh pr edit "$num" -R "$REPO" --add-label hold; continue
             fi
             gh pr merge "$num" -R "$REPO" --squash --delete-branch

@@ -12,7 +12,8 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const IMG_BASE = process.env.IMG_BASE || 'https://biidakk.github.io/aboutdogs-social/p';
+const SITE = process.env.SITE_BASE || 'https://biidakk.github.io/aboutdogs-social';
+const IMG_BASE = SITE + '/p';
 const GRAPH = `https://graph.facebook.com/${process.env.GRAPH_VERSION || 'v27.0'}`;
 const POST_HOUR = Number(process.env.POST_HOUR || 19); // UK time
 
@@ -58,19 +59,20 @@ async function igAccount() {
   if (!pg.instagram_business_account) throw new Error(`The key works for "${pg.name}" but no Instagram account is linked to that Page.`);
   return pg.instagram_business_account;
 }
-async function waitReady(id) {
-  for (let i = 0; i < 30; i++) {
+async function waitReady(id, tries = 30) {
+  for (let i = 0; i < tries; i++) {
     const r = await api('GET', id, { fields: 'status_code' });
     if (r.status_code === 'FINISHED') return;
     if (r.status_code === 'ERROR' || r.status_code === 'EXPIRED') throw new Error(`Instagram media ${id}: ${r.status_code}`);
     await sleep(3000);
   }
-  throw new Error('Instagram media was not ready after 90 seconds.');
+  throw new Error(`Instagram media was not ready after ${tries * 3} seconds.`);
 }
 
 const publishers = {
-  async facebook(p, images) {
+  async facebook(p, images, video) {
     const pg = await page();
+    if (video) return (await api('POST', `${pg.id}/videos`, { file_url: video, description: captionFor(p, 'facebook') })).id;
     if (images.length === 1) {
       const r = await api('POST', `${pg.id}/photos`, { url: images[0], message: captionFor(p, 'facebook') });
       return r.post_id || r.id;
@@ -81,9 +83,14 @@ const publishers = {
     ids.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
     return (await api('POST', `${pg.id}/feed`, params)).id;
   },
-  async instagram(p, images) {
+  async instagram(p, images, video) {
     const ig = await igAccount();
     let creation;
+    if (video) {
+      creation = (await api('POST', `${ig.id}/media`, { media_type: 'REELS', video_url: video, cover_url: images[0], caption: captionFor(p, 'instagram'), share_to_feed: 'true' })).id;
+      await waitReady(creation, 100);
+      return (await api('POST', `${ig.id}/media_publish`, { creation_id: creation })).id;
+    }
     if (images.length === 1) {
       creation = (await api('POST', `${ig.id}/media`, { image_url: images[0], caption: captionFor(p, 'instagram') })).id;
     } else {
@@ -127,12 +134,13 @@ async function main() {
   if (!platforms.length) { console.log(`${date} already posted everywhere.`); return; }
 
   const images = post.slides.map((_, i) => `${IMG_BASE}/${date}-${i + 1}.jpg`);
+  const video = post.format === 'reel' ? `${SITE}/v/${date}.mp4` : null;
   const problems = [];
-  for (const url of images) {
+  for (const url of video ? [video, images[0]] : images) {
     const h = await fetch(url, { method: 'HEAD' });
-    if (!h.ok || !/jpeg/.test(h.headers.get('content-type') || '')) problems.push(`${url} (HTTP ${h.status})`);
+    if (!h.ok || !/(jpeg|mp4)/.test(h.headers.get('content-type') || '')) problems.push(`${url} (HTTP ${h.status})`);
   }
-  console.log(`Posting "${post.series}" for ${date} (${images.length} image${images.length > 1 ? 's' : ''}) to: ${platforms.join(', ')}`);
+  console.log(`Posting "${post.series}" for ${date} (${video ? 'Reel video' : images.length + ' image' + (images.length > 1 ? 's' : '')}) to: ${platforms.join(', ')}`);
   if (flag('--dry-run')) { console.log(problems.length ? 'Images NOT live: ' + problems.join(', ') : 'Images OK'); for (const pl of platforms) console.log(`\n[${pl}]\n${captionFor(post, pl)}`); return; }
   if (problems.length) throw new Error('Images not live yet: ' + problems.join(', '));
   if (!token) throw new Error('META_PAGE_TOKEN is not set.');
@@ -140,7 +148,7 @@ async function main() {
   const failures = [];
   for (const pl of platforms) {
     try {
-      const id = await publishers[pl](post, images);
+      const id = await publishers[pl](post, images, video);
       done[pl] = id;
       log[date] = { ...done, series: post.series };
       writeFileSync(logFile, JSON.stringify(log, null, 2) + '\n');
