@@ -1,0 +1,164 @@
+{
+  "week": "2026-12-14",
+  "posts": [
+    {
+      "date": "2026-12-14",
+      "series": "Walk of the week",
+      "status": "approved",
+      "caption": "Five winter dog walks around Greater Manchester, from deer parks to reservoirs\n\n📍 Dunham Massey, Altrincham: the National Trust asks for a short lead in the deer park, where fallow deer roam close to the paths. 4.7 on Google (12,202 reviews)\n📍 Fletcher Moss Park, Didsbury: woodland paths beside the River Mersey that link into the Mersey Valley paths. 4.7 on Google (3,705 reviews)\n📍 Pennington Flash, Leigh: flat, well-surfaced paths round the flash, one of the more accessible walks we checked\n\nTandle Hill in Royton and Jumbles in Bolton make the list too.\n\nWhich one is your go-to when the days are this short?\n\nSend it to whoever you walk with.\n\n#Manchester #DogWalks #DogOwnersUK #WinterWalks #AboutDogsUK",
+      "alt": "Slides listing five dog walks in Greater Manchester with postcodes, then the AboutDogs app map showing Fletcher Moss Park and Dunham Massey.",
+      "sources": ["https://aboutdogs.co.uk/dog-walks-in-manchester/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Walk of the week", "title": "Five winter walks around Manchester", "body": "Deer parks, reservoirs and a riverside park in Didsbury, all checked for dogs." },
+        { "type": "list", "eyebrow": "Greater Manchester", "title": "Worth the drive this weekend", "items": [
+          { "name": "Dunham Massey, Altrincham", "line": "Deer park, short lead there · 4.7 Google · WA14 4SJ" },
+          { "name": "Fletcher Moss Park, Didsbury", "line": "Paths by the Mersey · 4.7 on Google · M20 2RQ" },
+          { "name": "Tandle Hill Country Park", "line": "Quieter hilltop woodland above Royton · OL2 5UX" },
+          { "name": "Pennington Flash, Leigh", "line": "Flat, well-surfaced paths · WN7 3PA" },
+          { "name": "Jumbles Country Park, Bolton", "line": "Circular route round the reservoir · BL2 4JS" }
+        ] },
+        { "type": "app", "title": "Fletcher Moss Park, Didsbury", "body": "Tap a place to see it on the map", "place": "walks-fletcher-moss-park-and-parsonage-gardens" },
+        { "type": "app", "title": "Dunham Massey, Altrincham", "body": "Postcode, rating and the guide link", "place": "walks-dunham-massey-national-trust", "scroll": 450 },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "series": "App tip",
+      "status": "approved",
+      "caption": "Heading somewhere with patchy signal over Christmas? Save the places first.\n\nIn the free AboutDogs app, tap Save on any place, like your vet, a favourite walk or a dog-friendly pub. It goes into Saved, kept on your phone, so you can still find it without signal.\n\nHere's Tarn Hows near Coniston as an example: an easy circular path round the tarn. Livestock graze there all year, so a short lead matters whatever the season.\n\nWhat's the first place you'd save?\n\nNo account, no ads. Link in bio.\n\n#Cumbria #DogFriendlyUK #DogWalks #AppTip #AboutDogsUK",
+      "alt": "Slides showing how to save a place in the AboutDogs app, with Tarn Hows near Coniston on the map and the Saved screen.",
+      "sources": ["https://aboutdogs.co.uk/", "https://aboutdogs.co.uk/dog-walks-in-cumbria/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "App tip", "title": "Save your favourite places, even without signal", "body": "Tap Save on any place in the free AboutDogs app and it stays on your phone." },
+        { "type": "app", "title": "1. Tap Save on the place", "body": "Tarn Hows, near Coniston", "place": "walks-tarn-hows-near-coniston", "scroll": 450 },
+        { "type": "app", "title": "2. Find it under Saved", "body": "Kept on this device, ready offline", "url": "https://app.aboutdogs.co.uk/#saved" },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "series": "Area of the week",
+      "status": "approved",
+      "caption": "Cornwall with a dog this winter: groomers, fields, beaches, pubs and vets in one place\n\n📍 Amigos Dog Grooming, Wadebridge: 5.0 on Google (172 reviews), and \"nervous dogs\" comes up in 18 of them\n📍 Crantock Beach: on National Trust land, and the Trust says dogs are allowed all year\n📍 William IV, Truro: a big city-centre pub with a real fire\n\nMost of Cornwall Council's beach bans are summer-only (15 May to 30 September at the longest, 10am to 6pm), though three spots ban dogs all year and private beaches set their own rules. Always check the signs on the day.\n\nWhere do you head first when you cross the Tamar?\n\nEvery place here is on the map in the free AboutDogs app, link in bio.\n\n#Cornwall #DogFriendlyCornwall #DogFriendlyBeach #AreaOfTheWeek #AboutDogsUK",
+      "alt": "Slides listing Cornwall dog groomers, secure dog fields, beaches open to dogs all year, dog-friendly pubs and vets, then the AboutDogs app map showing Crantock Beach.",
+      "sources": [
+        "https://aboutdogs.co.uk/dog-services-in-cornwall/",
+        "https://aboutdogs.co.uk/dog-groomers-in-cornwall/",
+        "https://aboutdogs.co.uk/secure-dog-fields-in-cornwall/",
+        "https://aboutdogs.co.uk/dog-friendly-beaches-in-cornwall/",
+        "https://aboutdogs.co.uk/dog-friendly-pubs-cafes-restaurants-in-cornwall/",
+        "https://aboutdogs.co.uk/best-vets-in-cornwall-expert-care-for-your-pets/"
+      ],
+      "slides": [
+        { "type": "cover", "eyebrow": "Area of the week", "title": "Cornwall with a dog", "body": "Groomers, secure fields, winter beaches, pubs and vets from our Cornwall guides." },
+        { "type": "list", "eyebrow": "Cornwall", "title": "Groomers owners rate highly", "items": [
+          { "name": "Amigos Dog Grooming, Wadebridge", "line": "5.0 on Google (172 reviews) · PL27 6GG" },
+          { "name": "VIP Pets, Camelford", "line": "4.9 on Google (64 reviews) · PL32 9PG" },
+          { "name": "Cornwall Canine Centre, Newquay", "line": "4.9 on Google (57 reviews) · TR7 1NN" },
+          { "name": "The Dog House, Looe", "line": "4.8 on Google (92 reviews) · PL13 1BN" }
+        ] },
+        { "type": "list", "eyebrow": "Cornwall", "title": "Secure dog fields", "items": [
+          { "name": "Charwell Dog Adventures", "line": "Callington · themed paddocks · PL17 7HW" },
+          { "name": "Merrins Meadow Dog Paddock", "line": "Tresillian · fenced, gated two acres · TR2 4AP" },
+          { "name": "Polgoda Dogs Exercise Field", "line": "Zelah · about an acre, 2m fencing · TR4 9HA" },
+          { "name": "Boscarne Farm Dog Walking Field", "line": "Near St Just · 50-minute sessions · TR19 6EL" }
+        ] },
+        { "type": "list", "eyebrow": "Cornwall", "title": "Beaches open to dogs all year", "items": [
+          { "name": "Crantock Beach", "line": "No beach restrictions, says the NT · TR8 5RN" },
+          { "name": "Holywell Bay", "line": "Leads Mar to Sep on nearby commons · TR8 5PF" },
+          { "name": "Sandymouth, Bude", "line": "Keep a short lead handy around sheep · EX23 9HW" },
+          { "name": "Perranporth Beach", "line": "All year, says Visit Cornwall · TR6 0AQ" }
+        ] },
+        { "type": "list", "eyebrow": "Cornwall", "title": "Pubs for after the beach", "items": [
+          { "name": "William IV, Truro", "line": "Big city-centre pub with a real fire · TR1 3DJ" },
+          { "name": "Star and Garter, Falmouth", "line": "High Street · a fire dogs can settle by" },
+          { "name": "Dock Inn, Penzance", "line": "Dogs welcome, no area restriction · TR18 4BD" },
+          { "name": "Chain Locker, Falmouth", "line": "Dogs downstairs, not upstairs · TR11 3HH" }
+        ] },
+        { "type": "list", "eyebrow": "Cornwall", "title": "Know your nearest vet", "items": [
+          { "name": "Clifton Villa Veterinary Centre", "line": "Truro · 01872 273694 · TR1 3HJ" },
+          { "name": "Rosemullion Veterinary Hospital", "line": "Falmouth · 01326 313991 · TR11 4SN" },
+          { "name": "Penmellyn Vets, St Columb Major", "line": "01637 880307 · TR9 6BX" },
+          { "name": "Beacon VetCare Newquay", "line": "St Columb Minor · 01637 695 100 · TR7 3ET" }
+        ] },
+        { "type": "app", "title": "Crantock Beach on the map", "body": "Every place here is in the free app", "place": "beaches-crantock-beach" },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "series": "Figo's checklist",
+      "status": "approved",
+      "caption": "Going away over Christmas and booking a dog sitter? Five things to sort first.\n\n✅ Meet the sitter in person, and let your dog meet them before you confirm\n✅ Talk through feeding, walks and any medication routine\n✅ Ask how they'd handle an emergency, including vet details and transport\n\nThen leave a written care plan with a backup contact, and check their insurance and reviews. Our dog sitters guide on aboutdogs.co.uk covers more than 50 UK cities.\n\nHome sitting or boarding: which suits your dog better?\n\nWorth a save if you're still sorting holiday plans.\n\n#DogOwnersUK #DogFriendlyUK #DogSitter #AboutDogsUK",
+      "alt": "Checklist slides about what to sort before booking a dog sitter, and the difference between home sitting and home boarding.",
+      "sources": ["https://aboutdogs.co.uk/dog-sitters-near-me-trusted-dog-sitting/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Figo's checklist", "title": "Booking a dog sitter for the holidays?", "body": "Five things to sort before you confirm, from our UK dog sitters guide." },
+        { "type": "tips", "eyebrow": "Figo's checklist", "title": "Before you book", "items": [
+          "Meet the sitter in person, and let your dog meet them too, before you confirm.",
+          "Talk through feeding, walks and any medication routine.",
+          "Ask how emergencies are handled, including vet details and transport.",
+          "Leave a written care plan and a backup contact.",
+          "Check their insurance and their reviews."
+        ] },
+        { "type": "tips", "eyebrow": "Figo's checklist", "title": "Home sitting or boarding?", "items": [
+          "Home sitting keeps your dog's routine familiar, and suits nervous or senior dogs.",
+          "Home boarding at the sitter's house suits social dogs who love company.",
+          "Either way, ask if you'll get message and photo updates while you're away."
+        ] },
+        { "type": "end", "title": "Sitters, kennels and vets near you", "body": "Find them on the map in the free AboutDogs app. No account, no ads." }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "series": "Spot of the day",
+      "status": "approved",
+      "caption": "A 17th-century pub in Deal with three open fires, for warming up after a winter walk\n\n📍 The Farrier, 90 Manor Road, Deal CT14 9DB: a Grade II listed, beamed pub in upper Deal, tagged dog-friendly by CAMRA\n\nAlso in Deal: the Deal Hoy on Duke Street, a cosy Shepherd Neame pub with a wood-burning stove, with the same CAMRA dog-friendly tag.\n\nFire or garden: where does your dog settle best at the pub?\n\nSave this for the weekend.\n\n#Kent #DogFriendlyPub #DogFriendlyUK #CosyPubs #AboutDogsUK",
+      "alt": "A slide about The Farrier pub in Deal, Kent, and the AboutDogs app map showing its location.",
+      "sources": ["https://aboutdogs.co.uk/dog-friendly-pubs-cafes-restaurants-in-kent/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Spot of the day", "title": "The Farrier, Deal: three open fires", "body": "A 17th-century, Grade II listed beamed pub in upper Deal, tagged dog-friendly by CAMRA. 90 Manor Road, CT14 9DB." },
+        { "type": "app", "title": "The Farrier, Deal", "body": "On the map in the free AboutDogs app", "place": "pubs-the-farrier" },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "series": "Ask the pack",
+      "status": "approved",
+      "caption": "Belfast dog owners, over to you.\n\nWhat's your favourite winter dog walk in or near Belfast? A park, a forest path, a stretch of coast: tell us where, and what makes it good on a cold day.\n\nYour tips help us decide which walks to check next for our Belfast guides.\n\n#Belfast #DogWalks #DogOwnersUK #WinterWalks #AboutDogsUK",
+      "alt": "A quote slide asking: What's your favourite winter dog walk near Belfast?",
+      "sources": [],
+      "slides": [
+        { "type": "quote", "eyebrow": "Ask the pack", "text": "What's your favourite winter dog walk near Belfast?", "by": "Tell us in the comments" }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "series": "Beach watch",
+      "status": "approved",
+      "caption": "Swansea's Mumbles bays are open to dogs again for the winter\n\nSwansea Council bans dogs from 1 May to 30 September at Bracelet, Limeslade, Rotherslade, Langland and Caswell, and at two sections of Swansea Bay. Outside those dates, dogs are allowed.\n\n🐾 The council asks for a lead on the Swansea Bay, Langland, Rotherslade and Caswell promenades all year\n🐾 Rhossili, Oxwich, Three Cliffs and Llangennith are open to dogs all year\n\nThe council has been reviewing its dog beach rules, so read the signs on the day.\n\nWhich Gower beach does your dog head straight for?\n\nSave this for your next walk by the sea.\n\n#Swansea #DogFriendlyBeach #DogFriendlyUK #BeachWatch #AboutDogsUK",
+      "alt": "Slides explaining which Swansea and Gower beaches allow dogs in winter and all year, with the AboutDogs app map showing Langland Bay.",
+      "sources": ["https://aboutdogs.co.uk/dog-friendly-beaches-in-swansea/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Beach watch", "title": "Mumbles bays are open to dogs again", "body": "Swansea's summer ban runs 1 May to 30 September. Outside those dates, dogs are allowed. Always check the signs." },
+        { "type": "list", "eyebrow": "Swansea", "title": "Summer-ban beaches, open now", "items": [
+          { "name": "Langland Bay", "line": "Dogs allowed now · lead on the promenade all year" },
+          { "name": "Rotherslade Bay", "line": "Dogs allowed now · lead on the promenade all year" },
+          { "name": "Caswell Bay", "line": "Dogs allowed now · lead on the promenade all year" },
+          { "name": "Bracelet and Limeslade bays", "line": "Dogs allowed now, banned 1 May to 30 September" },
+          { "name": "Swansea Bay", "line": "Lead on the promenade all year" }
+        ] },
+        { "type": "list", "eyebrow": "Gower", "title": "Open to dogs all year", "items": [
+          { "name": "Rhossili Bay", "line": "Short lead where needed: seals, livestock" },
+          { "name": "Three Cliffs Bay", "line": "Short lead near livestock on Pennard Burrows" },
+          { "name": "Oxwich", "line": "Allowed all year, according to the council" },
+          { "name": "Llangennith", "line": "Allowed all year, according to the council" }
+        ] },
+        { "type": "app", "title": "Langland Bay on the map", "body": "Beach rules for every bay, in the free app", "place": "beaches-langland-bay" },
+        { "type": "end" }
+      ]
+    }
+  ]
+}
