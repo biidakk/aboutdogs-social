@@ -46,6 +46,7 @@ for (const file of files) {
       if (s.type === 'app' && !s.url && !places.has(s.place)) errors.push(`${at} slide ${i + 1}: place id "${s.place}" is not in the app`);
       if (s.type === 'app' && s.url && !/^https:\/\/app\.aboutdogs\.co\.uk\//.test(s.url)) errors.push(`${at} slide ${i + 1}: app slide url must be on app.aboutdogs.co.uk`);
       if (['cover', 'list', 'tips', 'app'].includes(s.type) && !s.title) errors.push(`${at} slide ${i + 1}: missing title`);
+      if (p.format === 'reel' && ['list', 'tips'].includes(s.type) && (s.items || []).length > 3) errors.push(`${at} slide ${i + 1}: reels allow at most 3 items per slide (people see it for a few seconds)`);
       if (s.type === 'quote' && !s.text) errors.push(`${at} slide ${i + 1}: missing text`);
     }
     if (!p.alt) errors.push(`${at}: missing alt (a one-sentence description of the images)`);

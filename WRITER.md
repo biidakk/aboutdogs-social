@@ -33,8 +33,8 @@ Rotate areas across England, Wales, Scotland and Northern Ireland. Bigger towns 
 
 ## Reels (Tuesday and Sunday)
 
-Add `"format": "reel"` to the post. The same slides are then turned into a short vertical video, about 3 seconds per slide with a slow zoom and fades. It's posted as an Instagram Reel and a Facebook video. A reel needs 3 to 7 slides; aim for 4 or 5, which makes 12 to 16 seconds.
-- Keep slide text short: people see each slide for only 3 seconds. Use titles under about 45 characters and at most 3 short list items or tips per slide.
+Add `"format": "reel"` to the post. The same slides are then turned into a short vertical video, with a slow zoom and fades. Busy slides stay on screen longer (up to about 6 seconds), and app slides become live: the app is filmed scrolling from `scroll` to `scrollTo` (default: 650 pixels further down). It's posted as an Instagram Reel and a Facebook video. A reel needs 3 to 7 slides; aim for 4 or 5, which makes 15 to 20 seconds.
+- Keep slide text short: people see each slide for only 3 seconds. Use titles under about 45 characters and at most 3 list items or tips per slide (the checker enforces this).
 - Start with a hook in slide 1's title. End with an `end` slide.
 - The video has no music, so the caption must still make sense on its own.
 

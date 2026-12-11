@@ -119,20 +119,46 @@ const slideSvg = {
 };
 
 // App slide: title on top, real app screenshot in a phone frame below.
+// For reels, app slides are "live": the app is scrolled smoothly and filmed frame by frame.
 let browser;
-async function appShot(url, scroll = 0) {
+const MOTION_FPS = 20;
+async function appPage(url) {
   if (!browser) { const { chromium } = await import('playwright'); browser = await chromium.launch(); }
   const pg = await browser.newPage({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2 });
   await pg.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
   await pg.waitForTimeout(2500);
-  if (scroll) { await pg.mouse.wheel(0, scroll); await pg.waitForTimeout(1200); }
-  const buf = await pg.screenshot();
+  return pg;
+}
+// Scroll the app's main scrolling area to y (instantly, so every frame is deterministic).
+const scrollTo = (pg, y) => pg.evaluate((y) => {
+  const all = [document.scrollingElement, ...document.querySelectorAll('main, div, section')];
+  const el = all.find((e) => e && e.scrollHeight > e.clientHeight + 50 && (e === document.scrollingElement || /(auto|scroll)/.test(getComputedStyle(e).overflowY)));
+  if (el) el.scrollTop = y; else window.scrollTo(0, y);
+}, y);
+async function appShots(s, motion) {
+  const url = s.url || `https://app.aboutdogs.co.uk/?place=${encodeURIComponent(s.place)}`;
+  const pg = await appPage(url);
+  const from = s.scroll || 0;
+  if (!motion) { if (from) { await scrollTo(pg, from); await pg.waitForTimeout(1000); } const b = await pg.screenshot(); await pg.close(); return [b]; }
+  const to = s.scrollTo ?? from + 650;
+  const hold = Math.round(0.8 * MOTION_FPS), move = Math.round(2.8 * MOTION_FPS);
+  const shots = [];
+  await scrollTo(pg, from); await pg.waitForTimeout(800);
+  const first = await pg.screenshot();
+  for (let i = 0; i < hold; i++) shots.push(first);
+  for (let i = 1; i <= move; i++) {
+    const t = i / move, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // ease in-out
+    await scrollTo(pg, Math.round(from + (to - from) * e));
+    await pg.waitForTimeout(60);
+    shots.push(await pg.screenshot());
+  }
+  const last = shots.at(-1);
+  for (let i = 0; i < hold; i++) shots.push(last);
   await pg.close();
-  return buf;
+  return shots;
 }
 async function appSlide(s, meta) {
-  const url = s.url || `https://app.aboutdogs.co.uk/?place=${encodeURIComponent(s.place)}`;
-  const shot = await appShot(url, s.scroll || 0);
+  const shots = await appShots(s, meta.reel);
   const t = fit(s.title, [60, 52, 46], 920, 2, 0.55);
   const lh = Math.round(t.size * 1.12);
   const top = 120 + t.lines.length * lh + (s.body ? 60 : 20);
@@ -143,43 +169,70 @@ async function appSlide(s, meta) {
   inner += `<rect x="${px}" y="${top}" width="${phoneW}" height="${phoneH + 24}" rx="56" fill="#0d0906" stroke="${C.line}" stroke-width="4"/>`;
   const bg = await sharp(Buffer.from(frame(inner, meta))).png().toBuffer();
   const sw = phoneW - 24, sh = phoneH;
-  const screen = await sharp(shot).resize(sw, sh, { fit: 'cover', position: 'top' })
-    .composite([{ input: Buffer.from(`<svg width="${sw}" height="${sh}"><rect width="${sw}" height="${sh}" rx="40" fill="#fff"/></svg>`), blend: 'dest-in' }]).png().toBuffer();
-  return sharp(bg).composite([{ input: screen, left: px + 12, top: top + 12 }]);
+  const mask = Buffer.from(`<svg width="${sw}" height="${sh}"><rect width="${sw}" height="${sh}" rx="40" fill="#fff"/></svg>`);
+  const compose = async (shot) => {
+    const screen = await sharp(shot).resize(sw, sh, { fit: 'cover', position: 'top' }).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+    return sharp(bg).composite([{ input: screen, left: px + 12, top: top + 12 }]);
+  };
+  const img = await compose(shots[0]);
+  if (shots.length > 1) {
+    img.motion = [];
+    for (const sh of shots) img.motion.push(await (await compose(sh)).flatten({ background: C.bg2 }).jpeg({ quality: 90 }).toBuffer());
+  }
+  return img;
 }
 
-
-// Reel: each slide becomes a 9:16 scene (1080x1920) with a slow zoom, joined with crossfades.
+// Reel: each slide becomes a 9:16 scene (1080x1920), joined with crossfades. Still scenes get a slow zoom;
+// live app scenes play the filmed scroll. Busy slides stay on screen longer.
 // Output docs/v/<date>.mp4 (H.264, 30 fps, silent AAC track) for Instagram Reels and Facebook video.
-const SCENE = 3.6, FADE = 0.5, FPS = 30;
-async function reelFrame(slideJpg, i, total) {
+const FADE = 0.5, FPS = 30;
+function sceneLength(s, motionFrames) {
+  if (motionFrames) return +(motionFrames / MOTION_FPS).toFixed(2);
+  const n = (s.items || []).length;
+  if (s.type === 'list') return Math.min(6.5, 2.6 + 0.9 * n);
+  if (s.type === 'tips') return Math.min(6.5, 2.6 + 1.0 * n);
+  if (s.type === 'quote') return 4.2;
+  if (s.type === 'cover') return s.body ? 4.2 : 3.4;
+  return 3.6;
+}
+async function reelFrame(slideJpg, isEnd) {
   const bg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920">
   <defs><radialGradient id="g" cx="15%" cy="0%" r="120%"><stop offset="0" stop-color="${C.bg1}"/><stop offset="1" stop-color="${C.bg2}"/></radialGradient></defs>
   <rect width="1080" height="1920" fill="url(#g)"/>
-  <image href="${logo}" xlink:href="${logo}" x="440" y="70" width="200" height="200"/>
+  ${isEnd ? '' : `<image href="${logo}" xlink:href="${logo}" x="440" y="70" width="200" height="200"/>`}
   <text x="540" y="1760" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="44" fill="${C.gold}">app.aboutdogs.co.uk</text>
   <text x="540" y="1820" text-anchor="middle" font-family="${SANS}" font-size="32" fill="${C.muted}">Free · iPhone · Android · web</text>
 </svg>`;
   return sharp(Buffer.from(bg)).composite([{ input: slideJpg, left: 0, top: 300 }]).jpeg({ quality: 92 }).toBuffer();
 }
-async function makeReel(date, slideBufs) {
+async function makeReel(date, scenes) {
   const dir = join(tmpdir(), 'adreel-' + date);
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  const n = slideBufs.length;
-  for (const [i, b] of slideBufs.entries()) writeFileSync(join(dir, `${i}.jpg`), await reelFrame(b, i, n));
-  const frames = Math.round(SCENE * FPS);
-  const args = ['-y'];
-  for (let i = 0; i < n; i++) args.push('-loop', '1', '-t', String(SCENE), '-i', join(dir, `${i}.jpg`));
-  args.push('-f', 'lavfi', '-t', String(n * SCENE - (n - 1) * FADE), '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
-  const parts = [];
-  for (let i = 0; i < n; i++) parts.push(`[${i}:v]scale=1188:2112,zoompan=z='min(zoom+0.0007,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${FPS},trim=duration=${SCENE},setpts=PTS-STARTPTS,format=yuv420p[s${i}]`);
-  let last = 's0';
-  for (let i = 1; i < n; i++) { const off = (i * (SCENE - FADE)).toFixed(2); parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${FADE}:offset=${off}[x${i}]`); last = `x${i}`; }
+  const n = scenes.length, args = ['-y'], parts = [], lens = [];
+  for (const [i, sc] of scenes.entries()) {
+    const isEnd = sc.slide.type === 'end';
+    const len = sceneLength(sc.slide, sc.motion?.length);
+    lens.push(len);
+    if (sc.motion) {
+      for (const [k, f] of sc.motion.entries()) writeFileSync(join(dir, `m${i}_${String(k).padStart(4, '0')}.jpg`), await reelFrame(f, isEnd));
+      args.push('-framerate', String(MOTION_FPS), '-i', join(dir, `m${i}_%04d.jpg`));
+      parts.push(`[${i}:v]fps=${FPS},trim=duration=${len},setpts=PTS-STARTPTS,format=yuv420p[s${i}]`);
+    } else {
+      writeFileSync(join(dir, `${i}.jpg`), await reelFrame(sc.buf, isEnd));
+      args.push('-loop', '1', '-t', String(len), '-i', join(dir, `${i}.jpg`));
+      parts.push(`[${i}:v]scale=1188:2112,zoompan=z='min(zoom+0.0006,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${Math.round(len * FPS)}:s=1080x1920:fps=${FPS},trim=duration=${len},setpts=PTS-STARTPTS,format=yuv420p[s${i}]`);
+    }
+  }
+  const total = lens.reduce((a, b) => a + b, 0) - (n - 1) * FADE;
+  args.push('-f', 'lavfi', '-t', total.toFixed(2), '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
+  let last = 's0', at = lens[0];
+  for (let i = 1; i < n; i++) { const off = (at - FADE * i).toFixed(2); parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${FADE}:offset=${off}[x${i}]`); last = `x${i}`; at += lens[i]; }
   args.push('-filter_complex', parts.join(';'), '-map', `[${last}]`, '-map', `${n}:a`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart');
   mkdirSync(root + 'docs/v', { recursive: true });
   args.push(root + `docs/v/${date}.mp4`);
   execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'pipe'] });
   rmSync(dir, { recursive: true, force: true });
+  console.log(`  reel: docs/v/${date}.mp4 (${total.toFixed(1)} s)`);
   return `docs/v/${date}.mp4`;
 }
 
@@ -198,16 +251,16 @@ export async function renderBatch(file, { preview = false } = {}) {
   for (const p of batch.posts) {
     for (const f of readdirSync(root + 'docs/p')) if (f.startsWith(p.date + '-')) unlinkSync(root + 'docs/p/' + f);
     if (existsSync(root + `docs/v/${p.date}.mp4`)) unlinkSync(root + `docs/v/${p.date}.mp4`);
-    const thumbs = [], bufs = [];
+    const thumbs = [], scenes = [];
     for (const [i, s] of p.slides.entries()) {
       const img = await renderSlide(s, { n: i, total: p.slides.length, series: p.series, reel: p.format === 'reel' });
       const out = `docs/p/${p.date}-${i + 1}.jpg`;
       const buf = await img.flatten({ background: C.bg2 }).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
       await sharp(buf).toFile(root + out);
-      written.push(out); bufs.push(buf);
+      written.push(out); scenes.push({ slide: s, buf, motion: img.motion });
       if (preview) thumbs.push(await sharp(buf).resize(360, 450).toBuffer());
     }
-    if (p.format === 'reel') { written.push(await makeReel(p.date, bufs)); console.log(`  reel: docs/v/${p.date}.mp4`); }
+    if (p.format === 'reel') written.push(await makeReel(p.date, scenes));
     if (preview) {
       await sharp({ create: { width: 370 * thumbs.length + 10, height: 470, channels: 3, background: '#ffffff' } })
         .composite(thumbs.map((t, i) => ({ input: t, left: 10 + i * 370, top: 10 }))).png().toFile(root + `previews/${p.date}.png`);
