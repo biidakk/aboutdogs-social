@@ -1,0 +1,147 @@
+{
+  "week": "2026-12-28",
+  "posts": [
+    {
+      "date": "2026-12-28",
+      "series": "Walk of the week",
+      "status": "approved",
+      "caption": "Edinburgh has a volcano, hills and a river walk, and all of them take dogs\n\n📍 Holyrood Park (Arthur's Seat): dogs are welcome throughout, with a lead needed in some areas in nesting season\n📍 Pentland Hills Regional Park: lead by default, off-lead only with certain recall\n📍 Water of Leith Walkway: a 13-mile route from Balerno through Dean Village and Stockbridge to Leith\n\nCorstorphine Hill and the Cramond foreshore make the list too.\n\nIf you could only pick one for a bracing post-Christmas walk, which would it be?\n\nSend it to whoever you walk with.\n\n#Edinburgh #DogWalks #DogOwnersUK #AboutDogsUK",
+      "alt": "Slides listing five dog walks in Edinburgh, then the AboutDogs app map showing Cramond Beach.",
+      "sources": ["https://aboutdogs.co.uk/dog-walks-in-edinburgh/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Walk of the week", "title": "Five Edinburgh walks to blow off the cobwebs", "body": "A city volcano, the Pentland Hills and a river walk, all verified for dogs." },
+        { "type": "list", "eyebrow": "Edinburgh", "title": "Worth lacing up for", "items": [
+          { "name": "Holyrood Park (Arthur's Seat)", "line": "Dogs welcome · lead in some areas in nesting season" },
+          { "name": "Pentland Hills Regional Park", "line": "Bonaly / Hillend · lead by default" },
+          { "name": "Corstorphine Hill", "line": "Local Nature Reserve near Clermiston Tower" },
+          { "name": "Water of Leith Walkway", "line": "13 miles · Balerno to Leith via Dean Village" },
+          { "name": "Cramond foreshore", "line": "Foreshore and River Almond · also a paddling spot" }
+        ] },
+        { "type": "tips", "eyebrow": "Scotland", "title": "Know the rules before you go", "items": [
+          "Scotland has the Scottish Outdoor Access Code, which differs from the English rules.",
+          "In the Pentlands, keep dogs on a lead by default and away from sheep and deer.",
+          "Check on-site signs for nesting-season lead zones in Holyrood Park."
+        ] },
+        { "type": "app", "title": "Cramond Beach, Edinburgh", "body": "Postcode, rating and the guide link", "place": "swimming-cramond-beach", "scroll": 450 },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "series": "App tip",
+      "status": "approved",
+      "format": "reel",
+      "caption": "Off somewhere new this week? Search by postcode and see what's nearby.\n\nType a postcode into the free AboutDogs app and the map shows the dog-friendly places around it. Tap any place for its guide.\n\nI've used EH4 6NU, the postcode for Cramond Beach in Edinburgh, which is rated 4.7 on Google (2,028 reviews).\n\nWhose postcode would you search first?\n\nNo account, no ads. Link in bio.\n\n#Edinburgh #DogFriendlyUK #AppTip #AboutDogsUK",
+      "alt": "Slides showing how to search by postcode in the AboutDogs app, with Cramond Beach in Edinburgh on the map.",
+      "sources": ["https://aboutdogs.co.uk/", "https://aboutdogs.co.uk/dog-walks-in-edinburgh/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "App tip", "title": "Search any postcode for dog-friendly spots", "body": "Free in the AboutDogs app." },
+        { "type": "app", "title": "1. Type a postcode", "body": "Try EH4 6NU", "url": "https://app.aboutdogs.co.uk/" },
+        { "type": "app", "title": "2. Tap a place", "body": "Cramond Beach, Edinburgh", "place": "swimming-cramond-beach", "scroll": 450 },
+        { "type": "end", "title": "Free. No account. No ads.", "body": "Link in bio." }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "series": "Area of the week",
+      "status": "approved",
+      "caption": "Norfolk with a dog: where to let them off, where to keep the lead on, and where dogs aren't allowed\n\n📍 Blickling Estate: off-lead in parkland and woodland if your dog recalls reliably, on-lead near the lake and car parks. 4.7 on Google (6,876 reviews)\n📍 Sheringham Park: on-lead throughout from 1 March to 31 July\n📍 Holkham Beach: no seasonal ban, with a lead in the most sensitive nesting areas from April to August\n\nNorfolk takes a bit of checking: NWT Cley and Salthouse Marshes bans dogs from the reserve itself, and each council sets its own beach rules.\n\nWhere do you head first on the Norfolk coast?\n\nAll of these are on the map in the free AboutDogs app, link in bio.\n\n#Norfolk #DogFriendlyUK #DogWalks #AreaOfTheWeek #AboutDogsUK",
+      "alt": "Slides about Norfolk dog walks: National Trust estates, beach rules by council, and places that restrict dogs, then the AboutDogs app map showing Sheringham Park.",
+      "sources": ["https://aboutdogs.co.uk/best-local-dog-walks-in-norfolk/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Area of the week", "title": "Norfolk with a dog", "body": "National Trust parkland, wide beaches and a few places to double-check first." },
+        { "type": "list", "eyebrow": "Norfolk", "title": "National Trust estates", "items": [
+          { "name": "Blickling Estate", "line": "Off-lead if reliably recallable · 4.7 on Google (6,876)" },
+          { "name": "Sheringham Park", "line": "On-lead 1 March to 31 July · 4.7 on Google (3,430)" },
+          { "name": "Felbrigg Hall and Estate", "line": "On-lead 1 March to 31 July · 4.7 on Google (2,806)" },
+          { "name": "Oxburgh Estate", "line": "On-lead all year · 4.6 on Google (4,195)" }
+        ] },
+        { "type": "list", "eyebrow": "Norfolk", "title": "Beach rules vary by council", "items": [
+          { "name": "Holkham Beach", "line": "Dogs all year · lead in nesting areas Apr to Aug" },
+          { "name": "North Norfolk beaches", "line": "Sheringham to Sea Palling: stretches banned 1 May to 30 Sep" },
+          { "name": "Great Yarmouth and Gorleston", "line": "Central stretches banned 1 May to 30 Sep" },
+          { "name": "Hunstanton Beach", "line": "No dogs 1 April to 31 October" }
+        ] },
+        { "type": "list", "eyebrow": "Norfolk", "title": "Check before you go", "items": [
+          { "name": "NWT Cley and Salthouse Marshes", "line": "No dogs in the reserve · Beach Road on a lead" },
+          { "name": "NWT Holme Dunes", "line": "Dogs on a lead" },
+          { "name": "Thetford Forest", "line": "High Lodge is actually over the border in Suffolk" }
+        ] },
+        { "type": "app", "title": "Sheringham Park on the map", "body": "Every place here is in the free app", "place": "attractions-sheringham-park" },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "series": "Figo's checklist",
+      "status": "approved",
+      "caption": "Walking somewhere new this weekend? A five-minute check first saves a lot of hassle.\n\n✅ Look for nesting-season lead rules: they can run from March to July\n✅ Check whether a reserve allows dogs at all\n✅ Keep dogs away from sheep and deer\n\nThese all come from our Edinburgh and Norfolk walk guides on aboutdogs.co.uk, and they apply almost anywhere.\n\nWhat's the one thing you always check before a new walk?\n\nWorth a save for the new year.\n\n#DogOwnersUK #DogFriendlyUK #DogWalks #AboutDogsUK",
+      "alt": "Checklist slides about what to check before walking somewhere new with your dog: nesting-season lead rules, reserve bans, livestock and deer.",
+      "sources": ["https://aboutdogs.co.uk/dog-walks-in-edinburgh/", "https://aboutdogs.co.uk/best-local-dog-walks-in-norfolk/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Figo's checklist", "title": "Before you walk somewhere new", "body": "Five quick checks from our Edinburgh and Norfolk walk guides." },
+        { "type": "tips", "eyebrow": "Figo's checklist", "title": "Five quick checks", "items": [
+          "Look for nesting-season lead rules. At Sheringham Park and Felbrigg, dogs are on-lead from 1 March to 31 July.",
+          "Check the reserve allows dogs at all. NWT Cley and Salthouse Marshes bans them from the reserve itself.",
+          "Keep dogs on a lead near sheep and farm animals. In Scotland, a dog chasing sheep can mean a fine of up to £40,000.",
+          "Chasing deer near Bonaly in the Pentland Hills is a specific offence.",
+          "Don't let dogs swim in reservoirs when blue-green algae is present."
+        ] },
+        { "type": "tips", "eyebrow": "Figo's checklist", "title": "On the day", "items": [
+          "Read the signs at the entrance: dates and zones can differ from the website.",
+          "Carry a lead even if your dog usually walks off-lead.",
+          "If something about your dog's health worries you, ask your vet."
+        ] },
+        { "type": "end", "title": "Walks, fields and beaches near you", "body": "Find them on the map in the free AboutDogs app. No account, no ads." }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "series": "Spot of the day",
+      "status": "approved",
+      "caption": "Start the year on a beach where dogs are welcome all year round\n\n📍 Holkham Beach, Norfolk: run by the Holkham Estate rather than a council, with no seasonal ban. A lead is required in the most sensitive nesting areas between April and August.\n\nIt's one of the few Norfolk beaches with no summer ban, but check the signs on the day.\n\nIs a 1 January beach walk a tradition in your house?\n\nSave this for the long weekend.\n\n#Norfolk #DogFriendlyBeach #DogFriendlyUK #AboutDogsUK",
+      "alt": "A slide about Holkham Beach in Norfolk and the AboutDogs app map showing its location.",
+      "sources": ["https://aboutdogs.co.uk/best-local-dog-walks-in-norfolk/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Spot of the day", "title": "Holkham Beach: dogs welcome all year", "body": "No seasonal ban. A lead is needed in the most sensitive nesting areas, April to August." },
+        { "type": "app", "title": "Holkham Beach, Norfolk", "body": "On the map in the free AboutDogs app", "place": "beaches-holkham-beach" },
+        { "type": "end" }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "series": "Ask the pack",
+      "status": "approved",
+      "caption": "Pembrokeshire dog owners, over to you.\n\nWhat's your favourite winter dog walk in Pembrokeshire? A beach, a coast path stretch, a forest: tell us where, and what makes it good on a cold day.\n\nYour tips help us decide which walks to check next for our Wales guides.\n\n#Pembrokeshire #DogWalks #DogOwnersUK #AboutDogsUK",
+      "alt": "A quote slide asking: What's your favourite winter dog walk in Pembrokeshire?",
+      "sources": [],
+      "slides": [
+        { "type": "quote", "eyebrow": "Ask the pack", "text": "What's your favourite winter dog walk in Pembrokeshire?", "by": "Tell us in the comments" }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "series": "Beach watch",
+      "status": "approved",
+      "format": "reel",
+      "caption": "Dorset in January: which beaches take dogs right now?\n\nDorset Council lists Durdle Door, Lulworth Cove and Kimmeridge Bay as allowing dogs all year. Seatown, Charmouth West, Lyme Regis front beach and Swanage main beach ban dogs from 1 May to 30 September, so they're open now.\n\nBCP (Bournemouth, Christchurch and Poole) allows dogs on all its beaches from 1 October to 30 April, with a lead on promenades.\n\nRules can change, so always check the signs.\n\nWhich Dorset beach is top of your list?\n\nSave this for your next trip to the coast.\n\n#Dorset #DogFriendlyBeach #DogFriendlyUK #BeachWatch #AboutDogsUK",
+      "alt": "Slides explaining which Dorset beaches allow dogs all year and which are open to dogs between 1 October and 30 April.",
+      "sources": ["https://aboutdogs.co.uk/dog-friendly-beaches-in-dorset/"],
+      "slides": [
+        { "type": "cover", "eyebrow": "Beach watch", "title": "Dorset beaches that take dogs in winter", "body": "Always check the signs." },
+        { "type": "list", "eyebrow": "Dorset", "title": "Dogs allowed all year", "items": [
+          { "name": "Durdle Door", "line": "West Lulworth" },
+          { "name": "Lulworth Cove", "line": "West Lulworth" },
+          { "name": "Kimmeridge Bay", "line": "Kimmeridge" }
+        ] },
+        { "type": "list", "eyebrow": "Dorset", "title": "Open now, banned in summer", "items": [
+          { "name": "Seatown and Charmouth West", "line": "Banned 1 May to 30 Sep" },
+          { "name": "Lyme Regis front beach", "line": "Banned 1 May to 30 Sep" },
+          { "name": "Swanage main beach", "line": "Banned 1 May to 30 Sep" }
+        ] },
+        { "type": "app", "title": "Kimmeridge Bay on the map", "body": "Always check the signs on the day", "place": "beaches-kimmeridge-bay" },
+        { "type": "end", "title": "Check the signs", "body": "Beach rules vary by council and can change." }
+      ]
+    }
+  ]
+}
