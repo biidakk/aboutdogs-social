@@ -1,0 +1,334 @@
+{
+  "week": "2027-01-04",
+  "posts": [
+    {
+      "date": "2027-01-04",
+      "series": "Walk of the week",
+      "status": "approved",
+      "caption": "Three green escapes in Cardiff, all right on the city's doorstep\n\n📍 Bute Park and the Taff Trail: beside Cardiff Castle, with a long riverside path running on from the park\n📍 Forest Farm Country Park, Whitchurch: flat, easy paths along the old canal and the River Taff\n📍 The Wenallt, north Cardiff: hillside woodland\n\nCardiff's council rules are fairly relaxed, but some areas of Bute Park need a lead, so check the signs when you get there.\n\nWhich of the three would you start with?\n\nSave this for the weekend. All of them are on the map in the free AboutDogs app, link in bio.\n\n#Cardiff #DogFriendlyUK #DogWalks #AboutDogsUK",
+      "alt": "Slides listing three dog walks in Cardiff: Bute Park and the Taff Trail, Forest Farm Country Park and the Wenallt, with the AboutDogs app map.",
+      "sources": [
+        "https://aboutdogs.co.uk/dog-walks-in-cardiff/"
+      ],
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Walk of the week",
+          "title": "Cardiff walks with a dog",
+          "body": "Park, canal path and woodland, all within the city."
+        },
+        {
+          "type": "list",
+          "eyebrow": "Cardiff",
+          "title": "Three walks to try",
+          "items": [
+            {
+              "name": "Bute Park and the Taff Trail",
+              "line": "Beside Cardiff Castle · riverside path runs on"
+            },
+            {
+              "name": "Forest Farm Country Park",
+              "line": "Canal and River Taff · flat, easy paths · CF14 7JH"
+            },
+            {
+              "name": "The Wenallt",
+              "line": "Hillside woodland, north Cardiff · no street address"
+            }
+          ]
+        },
+        {
+          "type": "tips",
+          "eyebrow": "Cardiff's dog rules",
+          "title": "Good to know before you go",
+          "items": [
+            "Clean up immediately, everywhere in the city",
+            "Leads in cemeteries; dogs excluded from enclosed play areas",
+            "Some Bute Park areas need a lead: follow the signs on site"
+          ]
+        },
+        {
+          "type": "app",
+          "title": "Bute Park on the map",
+          "body": "Right in the city centre",
+          "place": "attractions-bute-park",
+          "scroll": 450
+        },
+        {
+          "type": "app",
+          "title": "Forest Farm Country Park",
+          "body": "Whitchurch, CF14 7JH",
+          "place": "walks-forest-farm-country-park-whitchurch",
+          "scroll": 450
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "series": "App tip",
+      "status": "approved",
+      "format": "reel",
+      "caption": "Not sure what's nearby? Let the app find it for you.\n\nIn the free AboutDogs app you can use your location to see vets, walks, groomers, beaches and more around you, or type a postcode or town if you're planning ahead.\n\nTap any place and you get its address and phone number, plus a link back to the full guide on aboutdogs.co.uk, so you can read more before you go.\n\nWhat would you search for first near you?\n\nNo account, no ads. Link in bio.\n\n#DogFriendlyUK #DogOwnersUK #AppTip #AboutDogsUK",
+      "alt": "Slides showing how to use your location in the AboutDogs app to find dog services nearby, and how each place links to its guide.",
+      "sources": [
+        "https://aboutdogs.co.uk/",
+        "https://aboutdogs.co.uk/dog-walks-in-cardiff/"
+      ],
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "App tip",
+          "title": "Find dog places near you in seconds",
+          "body": "Use your location in the free AboutDogs app."
+        },
+        {
+          "type": "app",
+          "title": "1. Use your location",
+          "body": "Or type a postcode or town",
+          "url": "https://app.aboutdogs.co.uk/"
+        },
+        {
+          "type": "app",
+          "title": "2. Tap a place, read the guide",
+          "body": "Every place links back to its guide",
+          "place": "walks-forest-farm-country-park-whitchurch",
+          "scroll": 450
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "series": "Area of the week",
+      "status": "approved",
+      "caption": "Devon with a dog: coast, moor and a whole lot of beach rules\n\n📍 Branscombe: valley path down to the beach, dogs welcome year-round under close control\n📍 Haldon Forest Park, near Exeter: three waymarked trails\n📍 Grand Western Canal, Tiverton: flat towpath, 11¼ miles in all\n\nBeach rules change from district to district, and many beaches are open to dogs from 1 October to 30 April. Swipe for the Torbay beaches that stay open all year, and always check the signs.\n\nWhere do you head first in Devon?\n\nSave this for your next trip. Everything here is on the map in the free AboutDogs app, link in bio.\n\n#Devon #DogFriendlyUK #DogFriendlyBeach #DogWalks #AboutDogsUK",
+      "alt": "Slides about dog walks and beaches in Devon, with a note that beach rules vary by district, and the AboutDogs app map.",
+      "sources": [
+        "https://aboutdogs.co.uk/dog-services-in-devon/",
+        "https://aboutdogs.co.uk/dog-walks-in-devon/",
+        "https://aboutdogs.co.uk/dog-friendly-beaches-in-devon/"
+      ],
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Area of the week",
+          "title": "Devon with a dog",
+          "body": "Two coastlines, a moor and plenty of rules to learn."
+        },
+        {
+          "type": "list",
+          "eyebrow": "Devon walks",
+          "title": "From coast to moor",
+          "items": [
+            {
+              "name": "Branscombe",
+              "line": "Valley path to the beach · National Trust"
+            },
+            {
+              "name": "Heddon Valley",
+              "line": "2-mile circular through woodland to the sea"
+            },
+            {
+              "name": "Haldon Forest Park",
+              "line": "Three waymarked trails near Exeter"
+            },
+            {
+              "name": "Grand Western Canal, Tiverton",
+              "line": "Flat towpath · 11¼ miles in all"
+            },
+            {
+              "name": "Plymbridge Woods",
+              "line": "Woodland and River Plym valley · lead near sheep"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "Devon beaches",
+          "title": "Open to dogs all year in Torbay",
+          "items": [
+            {
+              "name": "Anstey's Cove",
+              "line": "Dog-friendly all year"
+            },
+            {
+              "name": "Babbacombe Beach",
+              "line": "Dog-friendly all year"
+            },
+            {
+              "name": "Churston Cove",
+              "line": "Dog-friendly all year"
+            },
+            {
+              "name": "Goodrington Sands: North Sands",
+              "line": "Dog-friendly all year"
+            }
+          ]
+        },
+        {
+          "type": "tips",
+          "eyebrow": "Beach rules",
+          "title": "They change by district",
+          "items": [
+            "East Devon beaches: dogs banned 1 May to 30 September",
+            "Torbay: some beaches restricted 1 May to 30 September",
+            "Always check the signs or the council before you go"
+          ]
+        },
+        {
+          "type": "app",
+          "title": "Branscombe on the map",
+          "body": "Jurassic Coast, East Devon",
+          "place": "beaches-branscombe",
+          "scroll": 450
+        },
+        {
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "series": "Figo's checklist",
+      "status": "approved",
+      "caption": "Booking a secure dog field for the first time? Five quick checks.\n\nThese come from our guide to secure fields in Devon, where we checked each one against its own website, Google reviews and social pages.\n\n✅ Fencing height\n✅ How many dogs per session\n✅ What you pay, and for how long\n✅ Whether more than one source backs it up\n✅ That the listing is the right business\n\nIf you're unsure about anything to do with your dog's behaviour or health, ask your vet.\n\nWhat's the first thing you look for in a field?\n\nSend this to whoever you walk with.\n\n#Devon #DogOwnersUK #DogWalks #AboutDogsUK",
+      "alt": "Checklist slides with five things to check before booking a secure dog field.",
+      "sources": [
+        "https://aboutdogs.co.uk/secure-dog-fields-in-devon/"
+      ],
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Figo's checklist",
+          "title": "Booking a secure dog field? Check these first",
+          "body": "Five things worth a minute."
+        },
+        {
+          "type": "tips",
+          "eyebrow": "Figo's checklist",
+          "title": "Before you book",
+          "items": [
+            "Fencing: our guide lists heights, e.g. 6ft or around 1.8 to 1.9m",
+            "How many dogs are allowed in a session: some fields cap it at four",
+            "Price: it can depend on session length and number of dogs"
+          ]
+        },
+        {
+          "type": "tips",
+          "eyebrow": "Figo's checklist",
+          "title": "Is the listing real?",
+          "items": [
+            "Look for more than one source: own website, Google reviews, social pages",
+            "If a field only appears once, phone or message before you book",
+            "Check the business is in the right county: some listings are misattributed"
+          ]
+        },
+        {
+          "type": "end",
+          "title": "Your vet is the person to ask",
+          "body": "For anything about your dog's health or behaviour."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "series": "Spot of the day",
+      "status": "approved",
+      "caption": "A St Andrews pub with water bowls and dog biscuits waiting\n\n📍 Whey Pat Tavern, 1 Bridge Street, St Andrews: dog friendly, with drinking bowls and dog biscuits provided.\n\nIf you're heading to Fife this weekend, it's an easy stop between walks. Pub policies can change with new management, so a quick call ahead is always worth it.\n\nWould your dog choose the biscuits or the bowl first?\n\nPin it for the weekend. More Fife pubs and cafés are on the map in the free AboutDogs app, link in bio.\n\n#StAndrews #DogFriendlyPub #DogFriendlyUK #AboutDogsUK",
+      "alt": "Slides showing Whey Pat Tavern in St Andrews on the AboutDogs app map, a dog-friendly pub in Fife.",
+      "sources": [
+        "https://aboutdogs.co.uk/dog-friendly-pubs-cafes-restaurants-in-fife/"
+      ],
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Spot of the day",
+          "title": "Whey Pat Tavern, St Andrews",
+          "body": "Dog friendly, with bowls and biscuits provided."
+        },
+        {
+          "type": "app",
+          "title": "Whey Pat Tavern",
+          "body": "1 Bridge Street, KY16 9EX",
+          "place": "pubs-whey-pat-tavern",
+          "scroll": 450
+        },
+        {
+          "type": "end",
+          "body": "Call ahead: pub policies can change."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "series": "Ask the pack",
+      "status": "approved",
+      "caption": "Shropshire dog owners, we'd love your help.\n\nWhat's the best dog walk in Shropshire on a crisp winter morning? Tell us where, and what makes it work for you.\n\nWe'll collect your tips for the next time we cover the area.\n\n#Shropshire #DogWalks #DogFriendlyUK #AboutDogsUK",
+      "alt": "A question asking for the best winter dog walk in Shropshire.",
+      "sources": [],
+      "slides": [
+        {
+          "type": "quote",
+          "eyebrow": "Ask the pack",
+          "text": "What's the best dog walk in Shropshire on a crisp winter morning?",
+          "by": "Tell us in the comments"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "series": "Beach watch",
+      "status": "approved",
+      "format": "reel",
+      "caption": "Northumberland's coast in January: where do dogs fit in?\n\nThe county council's summer ban, 1 May to 30 September, covers only part of Newbiggin Bay and part of Blyth beach. Further up the coast the rules are about nesting birds and seals: a short lead at Long Nanny, and a lead on Holy Island.\n\nRules can change, so check the signs on the day.\n\nWhich Northumberland beach is your favourite?\n\nSave this for the spring. All seven beaches are on the map in the free AboutDogs app, link in bio.\n\n#Northumberland #DogFriendlyBeach #DogFriendlyUK #AboutDogsUK",
+      "alt": "Slides summarising dog rules on Northumberland beaches, including summer bans at Newbiggin Bay and Blyth and lead rules on Holy Island.",
+      "sources": [
+        "https://aboutdogs.co.uk/dog-friendly-beaches-in-northumberland/"
+      ],
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Beach watch",
+          "title": "Northumberland beaches and dogs",
+          "body": "What to know, whatever the season."
+        },
+        {
+          "type": "tips",
+          "eyebrow": "Summer bans",
+          "title": "1 May to 30 September",
+          "items": [
+            "Newbiggin Bay: part of the beach",
+            "Blyth Beach: part of the beach",
+            "Elsewhere dogs are allowed, with conditions"
+          ]
+        },
+        {
+          "type": "tips",
+          "eyebrow": "Lead rules",
+          "title": "Nesting birds and seals",
+          "items": [
+            "Long Nanny: short lead, under 1 metre",
+            "Holy Island: dogs on a lead",
+            "Cresswell Foreshore: lead, say the Wildlife Trust"
+          ]
+        },
+        {
+          "type": "app",
+          "title": "Holy Island on the map",
+          "body": "Always check the signs",
+          "place": "beaches-holy-island-lindisfarne-beaches",
+          "scroll": 450
+        },
+        {
+          "type": "end",
+          "title": "Check the signs",
+          "body": "Rules can change."
+        }
+      ]
+    }
+  ]
+}
